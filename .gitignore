@@ -1,0 +1,107 @@
+# quillon-cert .gitignore
+# last touched: Nadia kept committing her venv, so here we are
+
+# --- python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# venv / env — seriously Nadia, add your own
+venv/
+env/
+ENV/
+.venv/
+.env/
+venv.bak/
+
+# --- secrets (DO NOT COMMIT, Tomasz I'm looking at you) ---
+.env
+.env.*
+!.env.example
+secrets.json
+secrets.yaml
+secrets.toml
+config.local.*
+*.key
+*.pem
+*.p12
+*.pfx
+# CR-2291: had a whole incident over a leaked stripe key, never again
+credentials/
+creds/
+
+# --- jurisdiction cache dumps (these get HUGE, ask Felix) ---
+jurisdiction_cache/
+jcache/
+*.jcache
+*.juris_dump
+cache/
+.cache/
+tmp_jurisdictions/
+# JIRA-8827: the EU dump alone was 4gb, don't even think about it
+blade_law_cache/
+export_cache/
+
+# --- IDE / editors ---
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+# pourquoi est-ce que .DS_Store revient toujours, je comprends pas
+
+# --- testing ---
+.tox/
+.nox/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+htmlcov/
+nosetests.xml
+
+# --- mypy / type checkers ---
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+
+# --- logs ---
+*.log
+logs/
+# TODO: ask Dmitri if we should keep audit logs out of git or archive them — blocked since Jan 9
+audit_logs/
+compliance_run_*.txt
+
+# --- dist / packaging ---
+*.tar.gz
+*.whl
+
+# --- local overrides ---
+local_settings.py
+instance/
